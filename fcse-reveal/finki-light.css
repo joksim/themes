@@ -1,0 +1,30 @@
+/* FCSE / ФИНКИ reveal.js theme: LIGHT variant
+ * org-re-reveal:  #+REVEAL_THEME: finki/finki-light.css
+ */
+@import url("finki-base.css");
+
+:root {
+  --fk-bg:          #ffffff;
+  --fk-surface:     #f3f6fa;
+  --fk-ink:         #2e353a;   /* logo text grey */
+  --fk-strong:      #1c2125;
+  --fk-muted:       #6b7682;
+  --fk-heading:     #0300c0;   /* logo deep blue */
+  --fk-bar:         #0300c0;
+  --fk-sky-text:    #1683d6;   /* logo sky blue, darkened for text contrast */
+  --fk-rule:        #e2e8ef;
+  --fk-link:        #1673c4;
+  --fk-link-hover:  #0300c0;
+  --fk-inline-code-bg:  #eef3f9;
+  --fk-inline-code-ink: #0300c0;
+  --fk-footer-bg:     #ffffff;
+  --fk-footer-ink:    #6b7682;
+  --fk-footer-strong: #2e353a;
+  --fk-footer-rule:   #dfe5ec;
+  --fk-controls:    #0300c0;
+  --fk-break-bg:    #0300c0;
+  --fk-ring-opacity: 0.9;
+}
+
+.reveal .finki-footer   { --fk-mark: url("img/finki-mark-light.png"); }
+.reveal .finki-title-logo { --fk-logo: url("img/finki-logo-light.png"); }

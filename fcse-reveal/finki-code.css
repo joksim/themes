@@ -1,0 +1,59 @@
+/* FCSE / ФИНКИ: light highlight.js colours (used by both variants)
+ * org-re-reveal:  #+REVEAL_HIGHLIGHT_CSS: finki/finki-code.css
+ */
+
+.hljs {
+  color: #24292f;
+  background: var(--fk-code-bg, #f5f8fc);
+}
+
+.hljs-comment,
+.hljs-quote          { color: #6e7781; font-style: italic; }
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-meta .hljs-keyword,
+.hljs-doctag         { color: #0300c0; font-weight: 600; }
+
+.hljs-built_in,
+.hljs-type,
+.hljs-title.class_,
+.hljs-class .hljs-title { color: #0b69b7; }
+
+.hljs-title,
+.hljs-title.function_,
+.hljs-section        { color: #7a2fd0; }
+
+.hljs-string,
+.hljs-regexp,
+.hljs-char.escape_,
+.hljs-addition       { color: #17803d; }
+
+.hljs-number,
+.hljs-literal,
+.hljs-symbol,
+.hljs-bullet         { color: #c2410c; }
+
+.hljs-attr,
+.hljs-attribute,
+.hljs-property,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-params         { color: #953800; }
+
+.hljs-meta,
+.hljs-meta .hljs-string { color: #8250df; }
+
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-selector-attr,
+.hljs-selector-pseudo { color: #0b69b7; }
+
+.hljs-deletion       { color: #b42318; background: #ffebe9; }
+.hljs-addition       { background: #dafbe1; }
+
+.hljs-emphasis       { font-style: italic; }
+.hljs-strong         { font-weight: 700; }
+.hljs-link           { text-decoration: underline; }

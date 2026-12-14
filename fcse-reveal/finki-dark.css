@@ -1,0 +1,33 @@
+/* FCSE / ФИНКИ reveal.js theme: DARK variant
+ * org-re-reveal:  #+REVEAL_THEME: finki/finki-dark.css
+ *
+ * The logo's deep blue (#0300c0) is invisible on a dark background,
+ * so the dark logo files and the accent bar use a lighter blue (#5b5cff).
+ */
+@import url("finki-base.css");
+
+:root {
+  --fk-bg:          #10161d;
+  --fk-surface:     #18212b;
+  --fk-ink:         #dfe6ed;
+  --fk-strong:      #ffffff;
+  --fk-muted:       #94a3b3;
+  --fk-heading:     #ffffff;
+  --fk-bar:         #5b5cff;
+  --fk-sky-text:    #40adff;
+  --fk-rule:        #26313d;
+  --fk-link:        #40adff;
+  --fk-link-hover:  #8ccbff;
+  --fk-inline-code-bg:  #1f2a36;
+  --fk-inline-code-ink: #8ccbff;
+  --fk-footer-bg:     #0c1117;
+  --fk-footer-ink:    #94a3b3;
+  --fk-footer-strong: #e8eef4;
+  --fk-footer-rule:   #26313d;
+  --fk-controls:    #40adff;
+  --fk-break-bg:    #0300c0;
+  --fk-ring-opacity: 0.85;
+}
+
+.reveal .finki-footer   { --fk-mark: url("img/finki-mark-dark.png"); }
+.reveal .finki-title-logo { --fk-logo: url("img/finki-logo-dark.png"); }

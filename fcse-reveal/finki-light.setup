@@ -1,0 +1,30 @@
+# -*- mode: org -*-
+# FCSE / ФИНКИ reveal.js theme: LIGHT variant (org-re-reveal settings)
+#
+# Use in a lecture file that sits next to the finki/ folder:
+#   #+SETUPFILE: finki/finki-light.setup
+# To switch variant, change "light" to "dark".
+# Paths below are relative to the exported HTML file.
+
+# reveal.js: pinned 5.x from a CDN. For offline use, point REVEAL_ROOT
+# at a local copy of reveal.js 5 (the folder that contains dist/).
+#+REVEAL_ROOT: https://cdn.jsdelivr.net/npm/reveal.js@5.2.1
+#+REVEAL_VERSION: 5
+
+#+REVEAL_THEME: https://github.com/joksim/themes/fcse-reveal/finki-light.css
+#+REVEAL_PLUGINS: (highlight notes search zoom)
+#+REVEAL_HIGHLIGHT_CSS: https://github.com/joksim/themes/fcse-reveal/finki-code.css
+#+REVEAL_EXTRA_SCRIPTS: ("https://github.com/joksim/themes/fcse-reveal/finki.js")
+
+
+#+REVEAL_TRANS: fade
+#+REVEAL_SPEED: fast
+#+REVEAL_MARGIN: 0
+#+REVEAL_MIN_SCALE: 0.2
+#+REVEAL_MAX_SCALE: 2.5
+#+REVEAL_EXTRA_OPTIONS: controlsLayout: 'edges', pdfSeparateFragments: false
+#+OPTIONS: reveal_width:1920 reveal_height:1080 reveal_center:nil
+#+OPTIONS: reveal_slide_number:nil reveal_progress:t reveal_history:t reveal_control:t
+#+OPTIONS: toc:nil num:nil timestamp:nil email:nil author:t date:t
+
+#+REVEAL_TITLE_SLIDE: <div class="finki-title-logo"></div><h1 class="title">%t</h1><p class="subtitle">%s</p><p class="author">%a</p><p class="date">%d</p>

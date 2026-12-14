@@ -1,0 +1,698 @@
+/* =====================================================================
+ * FCSE / ФИНКИ reveal.js theme: shared layout
+ * Faculty of Computer Science and Engineering,
+ * Ss. Cyril and Methodius University in Skopje
+ *
+ * Do not load this file directly. Load finki-light.css or
+ * finki-dark.css, which import it and set the colours.
+ *
+ * Designed for a 1920 x 1080 slide, reveal.js 4/5, org-re-reveal.
+ * ===================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap");
+
+:root {
+  /* brand colours (from the official logo) */
+  --fk-deep: #0300c0;
+  --fk-sky:  #40adff;
+
+  /* type */
+  --fk-font: "Source Sans 3", "Source Sans Pro", "Myriad Pro", "Segoe UI", Arial, sans-serif;
+  --fk-mono: "JetBrains Mono", "Fira Code", Consolas, Menlo, monospace;
+  --fk-size: 45px;
+
+  /* geometry (slide is 1920 x 1080) */
+  --fk-pad-x: 96px;
+  --fk-pad-top: 66px;
+  --fk-footer-h: 66px;
+
+  /* code: light in both variants */
+  --fk-code-bg:     #f5f8fc;
+  --fk-code-ink:    #24292f;
+  --fk-code-border: #d9e2ec;
+  --fk-code-bar:    var(--fk-deep);
+  --fk-code-hl:     rgba(64, 173, 255, 0.20);
+  --fk-code-dim:    0.35;
+
+  /* reveal.js built-in variables */
+  --r-background-color: var(--fk-bg);
+  --r-main-font: var(--fk-font);
+  --r-main-font-size: var(--fk-size);
+  --r-main-color: var(--fk-ink);
+  --r-heading-font: var(--fk-font);
+  --r-heading-color: var(--fk-heading);
+  --r-code-font: var(--fk-mono);
+  --r-link-color: var(--fk-link);
+  --r-link-color-hover: var(--fk-link-hover);
+  --r-selection-background-color: var(--fk-sky);
+  --r-selection-color: #fff;
+}
+
+/* ---------------------------------------------------------------------
+ * Base
+ * ------------------------------------------------------------------- */
+
+html, body, .reveal-viewport {
+  background: var(--fk-bg);
+}
+
+.reveal {
+  font-family: var(--fk-font);
+  font-size: var(--fk-size);
+  font-weight: 400;
+  color: var(--fk-ink);
+  line-height: 1.4;
+}
+
+.reveal ::selection {
+  background: var(--fk-sky);
+  color: #fff;
+}
+
+/* Every slide fills the 1920x1080 box, top-aligned, left-aligned,
+   with room at the bottom for the footer. */
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal .slides > section,
+.reveal .slides > section > section {
+  box-sizing: border-box;
+  height: 100%;
+  padding: var(--fk-pad-top) var(--fk-pad-x) calc(var(--fk-footer-h) + 30px);
+  text-align: left;
+}
+
+/* stacks (vertical groups) are only containers */
+.reveal .slides > section.stack {
+  padding: 0;
+}
+
+/* ---------------------------------------------------------------------
+ * Headings
+ * ------------------------------------------------------------------- */
+
+.reveal h1, .reveal h2, .reveal h3,
+.reveal h4, .reveal h5, .reveal h6 {
+  font-family: var(--fk-font);
+  color: var(--fk-heading);
+  font-weight: 700;
+  text-transform: none;
+  text-shadow: none;
+  letter-spacing: -0.005em;
+  line-height: 1.15;
+  margin: 0 0 0.5em 0;
+  word-wrap: break-word;
+}
+
+.reveal h1 { font-size: 2.2em; }
+.reveal h2 { font-size: 1.55em; }
+.reveal h3 { font-size: 1.25em; }
+.reveal h4 { font-size: 1.0em; color: var(--fk-ink); }
+
+/* Slide title: h2 for top-level headings, h3 for vertical sub-slides.
+   The brand bar (the "I" of the logo) sits at the left edge. */
+.reveal .slides section > h2:first-child,
+.reveal .slides section > h3:first-child {
+  position: relative;
+  font-size: 1.55em;
+  margin-bottom: 0.7em;
+  padding-bottom: 0.25em;
+  border-bottom: 3px solid var(--fk-rule);
+}
+
+.reveal .slides section > h2:first-child::before,
+.reveal .slides section > h3:first-child::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--fk-pad-x));
+  top: 0.08em;
+  bottom: calc(0.25em + 0.1em);
+  width: 21px;
+  background: var(--fk-bar);
+}
+
+/* ---------------------------------------------------------------------
+ * Text
+ * ------------------------------------------------------------------- */
+
+.reveal p {
+  margin: 0 0 0.6em 0;
+}
+
+.reveal strong, .reveal b {
+  font-weight: 700;
+  color: var(--fk-strong);
+}
+
+.reveal em, .reveal i {
+  font-style: italic;
+}
+
+.reveal a {
+  color: var(--fk-link);
+  text-decoration: none;
+  border-bottom: 3px solid color-mix(in srgb, var(--fk-link) 35%, transparent);
+}
+.reveal a:hover {
+  color: var(--fk-link-hover);
+  border-bottom-color: currentColor;
+}
+.reveal a img { border: 0; }
+
+.reveal small, .reveal .small { font-size: 0.7em; }
+.reveal .muted { color: var(--fk-muted); }
+.reveal .accent { color: var(--fk-sky); }
+.reveal .deep { color: var(--fk-bar); }
+.reveal .center { text-align: center; }
+
+.reveal sup, .reveal sub { font-size: 0.6em; }
+
+/* ---------------------------------------------------------------------
+ * Lists: the bullet is the "O" of the logo, the nested one the "I"
+ * ------------------------------------------------------------------- */
+
+.reveal ul, .reveal ol {
+  display: block;
+  margin: 0 0 0.6em 1.1em;
+  padding: 0;
+}
+
+.reveal li {
+  margin: 0.3em 0;
+  padding-left: 0.15em;
+}
+
+.reveal ul { list-style: none; }
+
+.reveal ul > li { position: relative; }
+
+.reveal ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.0em;
+  top: 0.42em;
+  width: 0.5em;
+  height: 0.5em;
+  box-sizing: border-box;
+  border: 0.13em solid var(--fk-sky);
+  border-radius: 50%;
+}
+
+.reveal ul ul > li::before,
+.reveal ol ul > li::before {
+  top: 0.38em;
+  width: 0.16em;
+  height: 0.55em;
+  border: 0;
+  border-radius: 0;
+  background: var(--fk-bar);
+  left: -0.8em;
+}
+
+.reveal ul ul, .reveal ol ol, .reveal ul ol, .reveal ol ul {
+  font-size: 0.85em;
+  margin: 0.15em 0 0.2em 1.0em;
+}
+
+.reveal ol { list-style: decimal; }
+.reveal ol > li::marker {
+  color: var(--fk-bar);
+  font-weight: 700;
+}
+
+.reveal dl dt { font-weight: 700; color: var(--fk-heading); }
+.reveal dl dd { margin: 0 0 0.5em 1em; }
+
+/* ---------------------------------------------------------------------
+ * Quotes, tables
+ * ------------------------------------------------------------------- */
+
+.reveal blockquote {
+  width: auto;
+  margin: 0 0 0.7em 0;
+  padding: 0.3em 0.9em;
+  font-style: italic;
+  background: var(--fk-surface);
+  border-left: 9px solid var(--fk-sky);
+  box-shadow: none;
+}
+.reveal blockquote p:last-child { margin-bottom: 0; }
+
+.reveal table {
+  margin: 0 0 0.7em 0;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: 0.75em;
+}
+.reveal table th {
+  text-align: left;
+  font-weight: 700;
+  color: var(--fk-heading);
+  padding: 0.35em 0.8em;
+  border-bottom: 4px solid var(--fk-bar);
+}
+.reveal table td {
+  padding: 0.35em 0.8em;
+  border-bottom: 2px solid var(--fk-rule);
+}
+.reveal table tbody tr:nth-child(even) td {
+  background: var(--fk-surface);
+}
+
+/* ---------------------------------------------------------------------
+ * Images, figures, video
+ * ------------------------------------------------------------------- */
+
+.reveal img, .reveal video, .reveal iframe {
+  max-width: 100%;
+  max-height: 720px;
+}
+
+.reveal .figure, .reveal figure {
+  margin: 0 0 0.6em 0;
+}
+.reveal .figure p, .reveal figure p { margin: 0; }
+/* org adds "Figure 1:" / "Listing 1:" prefixes; hide them on slides */
+.reveal .figure-number, .reveal .listing-number, .reveal .table-number { display: none; }
+
+.reveal .figure p + p, .reveal figcaption {
+  margin-top: 0.3em;
+  font-size: 0.6em;
+  color: var(--fk-muted);
+}
+
+.reveal video, .reveal iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: 0;
+  border-radius: 9px;
+  background: #000;
+}
+
+/* ---------------------------------------------------------------------
+ * Two columns
+ *
+ *   #+BEGIN_leftcol            #+BEGIN_rightcol
+ *   ...                        ...
+ *   #+END_leftcol              #+END_rightcol
+ *
+ * Optional width modifiers (ATTR_HTML :class): narrow (40%), wide (60%).
+ * ------------------------------------------------------------------- */
+
+.reveal .leftcol,
+.reveal .rightcol {
+  box-sizing: border-box;
+  width: 48%;
+}
+.reveal .leftcol  { float: left; }
+.reveal .rightcol { float: right; }
+
+.reveal .leftcol.narrow,  .reveal .rightcol.narrow { width: 38%; }
+.reveal .leftcol.wide,    .reveal .rightcol.wide   { width: 58%; }
+
+.reveal .rightcol > :first-child,
+.reveal .leftcol > :first-child { margin-top: 0; }
+
+.reveal .rightcol img { display: block; margin: 0 auto; max-height: 705px; }
+.reveal .rightcol pre { font-size: 0.62em; }
+
+/* clear floats after columns */
+.reveal .slides section::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* ---------------------------------------------------------------------
+ * Code. Light background in both variants. Works with the
+ * highlight plugin (pre > code.hljs) and with htmlize (pre.src).
+ * ------------------------------------------------------------------- */
+
+.reveal code {
+  font-family: var(--fk-mono);
+  font-size: 0.85em;
+  text-transform: none;
+}
+
+/* inline code */
+.reveal :not(pre) > code {
+  padding: 0.06em 0.3em;
+  border-radius: 6px;
+  background: var(--fk-inline-code-bg);
+  color: var(--fk-inline-code-ink);
+}
+
+.reveal pre {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 0.7em 0;
+  font-family: var(--fk-mono);
+  font-size: 0.66em;
+  line-height: 1.5;
+  text-align: left;
+  word-wrap: normal;
+  color: var(--fk-code-ink);
+  background: var(--fk-code-bg);
+  border: 2px solid var(--fk-code-border);
+  border-left: 9px solid var(--fk-code-bar);
+  border-radius: 9px;
+  box-shadow: none;
+}
+
+.reveal pre code,
+.reveal pre.src,
+.reveal pre.example {
+  display: block;
+  box-sizing: border-box;
+  padding: 0.8em 1em;
+  overflow: auto;
+  max-height: 705px;
+  word-wrap: normal;
+  color: var(--fk-code-ink);
+  background: transparent;
+  font-size: 1em;
+}
+.reveal pre.src,
+.reveal pre.example { margin: 0 0 0.7em 0; }
+
+/* step-by-step highlights stack one copy of the block per step,
+   so the code background must be opaque */
+.reveal pre code.hljs {
+  background: var(--fk-code-bg);
+  border-radius: 0 8px 8px 0;
+}
+.reveal pre code { font-size: 1em; }
+
+/* org's language label on htmlize blocks */
+.reveal pre.src::before { display: none; }
+
+/* caption from #+CAPTION / #+NAME */
+.reveal .org-src-container { margin: 0; }
+.reveal .org-src-name {
+  display: block;
+  font-size: 0.55em;
+  color: var(--fk-muted);
+  margin-bottom: 0.2em;
+}
+
+/* line numbers and step-by-step line highlights (data-line-numbers) */
+.reveal .hljs-ln { border-collapse: collapse; margin: 0; font-size: 1em; }
+.reveal .hljs-ln td { padding: 0; border: 0; background: transparent !important; }
+.reveal .hljs-ln-numbers {
+  user-select: none;
+  text-align: right;
+  vertical-align: top;
+  color: #8b98a8;
+  padding-right: 0.9em !important;
+  min-width: 1.6em;
+}
+.reveal .hljs-ln-code { padding-left: 0.6em !important; width: 100%; }
+
+.reveal .hljs.has-highlights tr:not(.highlight-line) { opacity: var(--fk-code-dim); }
+.reveal .hljs.has-highlights tr.highlight-line td.hljs-ln-code {
+  background: var(--fk-code-hl) !important;
+}
+.reveal .hljs.has-highlights tr.highlight-line td.hljs-ln-numbers {
+  color: var(--fk-deep);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------------
+ * Fragments: everything listed appears one by one (see finki.js).
+ * Add the class "nofrag" to a list or slide to show it all at once.
+ * ------------------------------------------------------------------- */
+
+.reveal .fragment.highlight-sky.visible  { color: var(--fk-sky); }
+.reveal .fragment.highlight-deep.visible { color: var(--fk-bar); }
+
+/* ---------------------------------------------------------------------
+ * Footer (built by finki.js on every slide except the title slide)
+ * ------------------------------------------------------------------- */
+
+.reveal .finki-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--fk-footer-h);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 21px;
+  padding: 0 42px 0 33px;
+  font-family: var(--fk-font);
+  font-size: 22px;
+  line-height: 1;
+  color: var(--fk-footer-ink);
+  background: var(--fk-footer-bg);
+  border-top: 2px solid var(--fk-footer-rule);
+  white-space: nowrap;
+  text-align: left;
+  pointer-events: none;
+}
+
+.reveal .finki-footer .ff-mark {
+  flex: none;
+  width: 45px;
+  height: 34px;
+  background: var(--fk-mark) center / contain no-repeat;
+}
+
+.reveal .finki-footer .ff-faculty {
+  flex: none;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--fk-footer-strong);
+}
+
+.reveal .finki-footer .ff-subject {
+  flex: none;
+  max-width: 34%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-left: 21px;
+  border-left: 2px solid var(--fk-footer-rule);
+  font-weight: 600;
+  color: var(--fk-footer-strong);
+}
+
+.reveal .finki-footer .ff-lecture {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.reveal .finki-footer .ff-subject:not(:empty) + .ff-lecture::before {
+  content: "·";
+  margin-right: 15px;
+  color: var(--fk-sky);
+  font-weight: 700;
+}
+
+.reveal .finki-footer .ff-num {
+  flex: none;
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--fk-footer-strong);
+}
+.reveal .finki-footer .ff-num .ff-total {
+  font-weight: 400;
+  color: var(--fk-footer-ink);
+}
+
+.reveal .finki-footer > span:empty:not(.ff-mark) { display: none; }
+
+/* hide footer on individual slides: :REVEAL_EXTRA_ATTR: class="nofooter" */
+.reveal section.nofooter > .finki-footer { display: none; }
+
+/* reveal.js' own slide number is replaced by the footer */
+.reveal .slide-number { display: none !important; }
+
+/* progress bar and controls in brand colours */
+.reveal .progress { height: 6px; color: var(--fk-sky); background: transparent; z-index: 20; }
+.reveal .controls { color: var(--fk-controls); }
+.reveal .controls .navigate-up,
+.reveal .controls .navigate-down { display: none; }
+
+/* ---------------------------------------------------------------------
+ * Title slide (org-re-reveal: section#sec-title-slide)
+ * ------------------------------------------------------------------- */
+
+.reveal .slides section#sec-title-slide {
+  padding: 84px 144px 84px 144px;
+  overflow: hidden;
+}
+
+/* the "O": a large ring bleeding off the right edge */
+.reveal .slides section#sec-title-slide::before {
+  content: "";
+  position: absolute;
+  right: -255px;
+  bottom: -315px;
+  width: 840px;
+  height: 840px;
+  box-sizing: border-box;
+  border: 165px solid var(--fk-sky);
+  border-radius: 50%;
+  opacity: var(--fk-ring-opacity);
+}
+
+/* the "I": a bar at the left edge */
+.reveal .slides section#sec-title-slide::after {
+  content: "";
+  display: block;
+  position: absolute;
+  clear: none;
+  left: 0;
+  top: 375px;
+  width: 33px;
+  height: 345px;
+  background: var(--fk-bar);
+}
+
+.reveal .finki-title-logo {
+  width: 900px;
+  height: 159px;
+  margin: 0 0 129px -6px;
+  background: var(--fk-logo) left center / contain no-repeat;
+}
+
+.reveal #sec-title-slide .title {
+  position: relative;
+  max-width: 1470px;
+  font-size: 96px;
+  line-height: 1.08;
+  margin: 0 0 27px 0;
+  color: var(--fk-heading);
+}
+
+.reveal #sec-title-slide .subtitle {
+  position: relative;
+  font-size: 48px;
+  font-weight: 600;
+  color: var(--fk-sky-text);
+  margin: 0 0 84px 0;
+}
+
+.reveal #sec-title-slide .author,
+.reveal #sec-title-slide .date {
+  position: relative;
+  font-size: 36px;
+  color: var(--fk-muted);
+  margin: 0 0 9px 0;
+}
+.reveal #sec-title-slide .author { color: var(--fk-ink); font-weight: 600; }
+
+.reveal #sec-title-slide p:empty,
+.reveal #sec-title-slide h1:empty { display: none; }
+
+/* ---------------------------------------------------------------------
+ * Section break slide
+ *   * Recursion   :section:
+ *   or  :REVEAL_EXTRA_ATTR: class="section-break"
+ * finki.js adds the "Section 02" label (p.section-kicker).
+ * ------------------------------------------------------------------- */
+
+.reveal .slides section.section-break {
+  display: none;
+  overflow: hidden;
+  background: var(--fk-break-bg);
+  padding: 0 144px;
+  color: rgba(255, 255, 255, 0.85);
+}
+.reveal .slides section.section-break.present {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* the "O": a large outlined ring on the right */
+.reveal .slides section.section-break::after {
+  content: "";
+  display: block;
+  position: absolute;
+  right: -180px;
+  top: 50%;
+  width: 900px;
+  height: 900px;
+  margin-top: -450px;
+  box-sizing: border-box;
+  border: 177px solid var(--fk-sky);
+  border-radius: 50%;
+  opacity: 0.95;
+  pointer-events: none;
+}
+
+.reveal .slides section.section-break > * {
+  position: relative;
+  z-index: 1;
+  max-width: 1080px;
+}
+
+.reveal .slides section.section-break .section-kicker {
+  order: -1;
+  margin: 0 0 27px 0;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fk-sky);
+}
+
+.reveal .slides section.section-break > h2:first-child,
+.reveal .slides section.section-break > h3:first-child {
+  position: relative;
+  font-size: 114px;
+  line-height: 1.05;
+  color: #fff;
+  border: 0;
+  padding: 0;
+  margin: 0 0 33px 0;
+}
+/* the "I": white bar at the left edge, aligned with the title */
+.reveal .slides section.section-break > h2:first-child::before,
+.reveal .slides section.section-break > h3:first-child::before {
+  left: -144px;
+  top: 0.12em;
+  bottom: 0.08em;
+  width: 33px;
+  background: #fff;
+}
+
+.reveal .slides section.section-break p {
+  font-size: 45px;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0 0 0.4em 0;
+}
+.reveal .slides section.section-break .finki-footer { display: none; }
+
+/* ---------------------------------------------------------------------
+ * Speaker notes and print
+ * ------------------------------------------------------------------- */
+
+.reveal aside.notes { display: none; }
+
+/* PDF export (?print-pdf): reveal.js moves every slide into a .pdf-page
+   wrapper and forces padding: 0, so restore the slide geometry here. */
+html.reveal-print .reveal .slides .pdf-page > section:not(.stack) {
+  height: 100% !important;
+  padding: var(--fk-pad-top) var(--fk-pad-x) calc(var(--fk-footer-h) + 30px) !important;
+  overflow: hidden;
+}
+html.reveal-print .reveal .slides .pdf-page > section#sec-title-slide {
+  padding: 84px 144px !important;
+}
+html.reveal-print .reveal .slides .pdf-page > section.section-break {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 144px !important;
+}
+html.reveal-print .reveal .slides .pdf-page > section > .finki-footer {
+  position: absolute !important;
+}
