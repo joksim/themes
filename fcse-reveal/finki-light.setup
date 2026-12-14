@@ -11,10 +11,10 @@
 #+REVEAL_ROOT: https://cdn.jsdelivr.net/npm/reveal.js@5.2.1
 #+REVEAL_VERSION: 5
 
-#+REVEAL_THEME: https://github.com/joksim/themes/fcse-reveal/finki-light.css
+#+REVEAL_THEME: https://raw.githubusercontent.com/joksim/themes/refs/heads/main/fcse-reveal/finki-light.css
 #+REVEAL_PLUGINS: (highlight notes search zoom)
-#+REVEAL_HIGHLIGHT_CSS: https://github.com/joksim/themes/fcse-reveal/finki-code.css
-#+REVEAL_EXTRA_SCRIPTS: ("https://github.com/joksim/themes/fcse-reveal/finki.js")
+#+REVEAL_HIGHLIGHT_CSS: https://raw.githubusercontent.com/joksim/themes/refs/heads/main/fcse-reveal/finki-code.css
+#+REVEAL_EXTRA_SCRIPTS: ("https://raw.githubusercontent.com/joksim/themes/refs/heads/main/fcse-reveal/finki.js")
 
 
 #+REVEAL_TRANS: fade
